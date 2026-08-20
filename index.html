@@ -3,26 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELEGANT707 VPN</title>
+    <title>ELEGANT707 VPN | Регистрация</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background: #0d0d0d; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #fff; background-image: radial-gradient(circle at 10% 20%, rgba(0, 180, 255, 0.1) 0%, transparent 40%); }
-        .glass-panel { background: rgba(20, 20, 30, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: 0 0 40px rgba(0, 212, 255, 0.1); border-radius: 24px; padding: 50px 40px; width: 100%; max-width: 440px; text-align: center; position: relative; overflow: hidden; }
+        body {
+            background: #0d0d0d; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #fff;
+            background-image: radial-gradient(circle at 10% 20%, rgba(0, 180, 255, 0.1) 0%, transparent 40%);
+        }
+        .glass-panel {
+            background: rgba(20, 20, 30, 0.75); backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: 0 0 40px rgba(0, 212, 255, 0.1);
+            border-radius: 24px; padding: 40px 35px; width: 100%; max-width: 440px; text-align: center;
+            position: relative; overflow: hidden;
+        }
         .content { position: relative; z-index: 1; }
-        .logo-icon { font-size: 50px; background: linear-gradient(135deg, #00d4ff, #7b2ffc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        h1 { font-size: 28px; background: linear-gradient(135deg, #fff, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { color: #888; font-size: 14px; letter-spacing: 3px; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
-        .input-group { position: relative; margin-bottom: 20px; text-align: left; }
+        .logo-icon { font-size: 45px; background: linear-gradient(135deg, #00d4ff, #7b2ffc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 { font-size: 28px; background: linear-gradient(135deg, #fff, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; }
+        .subtitle { color: #888; font-size: 14px; letter-spacing: 3px; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+
+        /* Табы входа/регистрации */
+        .tab-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .tab-btn { background: none; border: none; color: #666; font-size: 16px; cursor: pointer; padding: 5px 15px; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .tab-btn.active { color: #00d4ff; border-bottom: 2px solid #00d4ff; }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .input-group { position: relative; margin-bottom: 15px; text-align: left; }
         .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #555; }
-        .input-group input { width: 100%; padding: 16px 15px 16px 50px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; }
+        .input-group input { width: 100%; padding: 14px 15px 14px 45px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #fff; outline: none; transition: 0.3s; }
         .input-group input:focus { border-color: #00d4ff; background: rgba(255, 255, 255, 0.08); }
-        .btn-submit { width: 100%; padding: 16px; background: linear-gradient(90deg, #00d4ff, #7b2ffc); border: none; border-radius: 12px; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3); transition: 0.3s; }
+
+        .btn-submit { width: 100%; padding: 14px; background: linear-gradient(90deg, #00d4ff, #7b2ffc); border: none; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3); }
         .btn-submit:hover { transform: scale(1.02); }
-        .status-msg { margin-top: 20px; padding: 12px; border-radius: 10px; display: none; font-weight: bold; }
+
+        .status-msg { margin-top: 15px; padding: 10px; border-radius: 8px; display: none; font-size: 14px; font-weight: bold; }
         .status-msg.success { display: block; background: rgba(0, 255, 100, 0.15); border: 1px solid rgba(0, 255, 100, 0.3); color: #00ff64; }
-        .status-msg.error { display: block; background: rgba(255, 0, 0, 0.15); border: 1px solid rgba(255, 0, 0, 0.3); color: #ff4757; }
-        .footer { margin-top: 30px; font-size: 12px; color: #444; }
+        .status-msg.error { display: block; background: rgba(255, 50, 50, 0.15); border: 1px solid rgba(255, 50, 50, 0.3); color: #ff4757; }
+
+        .footer { margin-top: 25px; font-size: 12px; color: #444; }
     </style>
 </head>
 <body>
@@ -32,48 +52,123 @@
             <h1>ELEGANT707</h1>
             <div class="subtitle">Secure VPN Access</div>
 
-            <form id="loginForm">
-                <div class="input-group">
-                    <i class="fas fa-user"></i>
-                    <input type="text" id="username" placeholder="Логин или Email" required>
-                </div>
-                <div class="input-group">
-                    <i class="fas fa-key"></i>
-                    <input type="password" id="password" placeholder="Пароль" required>
-                </div>
-                <button type="submit" class="btn-submit"><i class="fas fa-plug"></i> Подключиться</button>
-            </form>
+            <!-- Кнопки переключения -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('login')">Вход</button>
+                <button class="tab-btn" onclick="switchTab('register')">Регистрация</button>
+            </div>
 
-            <div id="msg" class="status-msg"></div>
+            <!-- Форма ВХОДА -->
+            <div id="login-section" class="form-section active">
+                <form id="loginForm">
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" id="loginEmail" placeholder="Email" required></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="loginPass" placeholder="Пароль" required></div>
+                    <button type="submit" class="btn-submit">Войти в VPN</button>
+                </form>
+                <div id="loginMsg" class="status-msg"></div>
+            </div>
+
+            <!-- Форма РЕГИСТРАЦИИ -->
+            <div id="register-section" class="form-section">
+                <form id="registerForm">
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" id="regName" placeholder="Ваше имя" required></div>
+                    <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="regEmail" placeholder="Email (для входа)" required></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="regPass" placeholder="Пароль (мин. 8 символов)" required></div>
+                    <div class="input-group"><i class="fas fa-check-circle"></i><input type="password" id="regPassConfirm" placeholder="Подтвердите пароль" required></div>
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                </form>
+                <div id="registerMsg" class="status-msg"></div>
+            </div>
+
             <div class="footer">&copy; 2026 ELEGANT707</div>
         </div>
     </div>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
-            const msgDiv = document.getElementById('msg');
-            msgDiv.className = 'status-msg'; msgDiv.innerText = '⏳ Подключаем...'; msgDiv.style.display = 'block';
+        // Переключение между входом и регистрацией
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            if(tab === 'login') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('login-section').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('register-section').classList.add('active');
+            }
+            // Очищаем ошибки
+            document.getElementById('loginMsg').style.display = 'none';
+            document.getElementById('registerMsg').style.display = 'none';
+        }
 
-            // ===== ВСТАВЬ СВОЮ ССЫЛКУ ИЗ ШАГА 1 СЮДА =====
-            const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzttO4jxhuA7N0Vvujcw5KRbAt-Y0iy7qdsw1vnDXWrXwKSDj7uPDAom24ySDJq-6fc/exec';
+        // ==========================================
+        // ТВОЯ ССЫЛКА ИЗ GOOGLE APPS SCRIPT
+        // ==========================================
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzttO4jxhuA7N0Vvujcw5KRbAt-Y0iy7qdsw1vnDXWrXwKSDj7uPDAom24ySDJq-6fc/exec';
 
+        // Функция отправки данных (общая)
+        async function sendData(data, msgDiv) {
+            msgDiv.style.display = 'block';
+            msgDiv.className = 'status-msg';
+            msgDiv.innerText = '⏳ Отправка...';
             try {
                 await fetch(WEB_APP_URL, {
                     method: 'POST', mode: 'no-cors',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: user, password: pass })
+                    body: JSON.stringify(data)
                 });
                 msgDiv.className = 'status-msg success';
-                msgDiv.innerText = '✅ Доступ предоставлен! Добро пожаловать.';
-                document.getElementById('username').value = '';
-                document.getElementById('password').value = '';
-            } catch (error) {
+                msgDiv.innerText = '✅ Успешно! Перенаправляем...';
+                return true;
+            } catch (e) {
                 msgDiv.className = 'status-msg error';
                 msgDiv.innerText = '❌ Ошибка сети. Попробуйте позже.';
+                return false;
             }
+        }
+
+        // === ЛОГИКА ВХОДА ===
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+            const msg = document.getElementById('loginMsg');
+
+            if(!email.includes('@')) { 
+                msg.style.display = 'block'; msg.className = 'status-msg error'; msg.innerText = '❌ Введите корректный Email'; return; 
+            }
+
+            await sendData({ type: 'login', email: email, password: pass }, msg);
+        });
+
+        // === ЛОГИКА РЕГИСТРАЦИИ ===
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            const passConf = document.getElementById('regPassConfirm').value;
+            const msg = document.getElementById('registerMsg');
+
+            msg.style.display = 'block';
+
+            // 1. Проверка почты
+            if(!email.includes('@') || !email.includes('.')) {
+                msg.className = 'status-msg error'; msg.innerText = '❌ Введите настоящий Email (например: name@mail.com)'; return;
+            }
+
+            // 2. Проверка длины пароля
+            if(pass.length < 8) {
+                msg.className = 'status-msg error'; msg.innerText = '❌ Пароль слишком короткий. Нужно минимум 8 символов.'; return;
+            }
+
+            // 3. Проверка совпадения паролей
+            if(pass !== passConf) {
+                msg.className = 'status-msg error'; msg.innerText = '❌ Пароли не совпадают.'; return;
+            }
+
+            // 4. Всё ок - отправляем
+            await sendData({ type: 'register', name: name, email: email, password: pass }, msg);
         });
     </script>
 </body>
